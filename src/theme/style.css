@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import './variables.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+}
+
+.app-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+}
+
+.app-muted-box {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* Interactive SVG Arrow States */
+.arrow-entity {
+  cursor: pointer;
+  outline: none;
+  transform-box: view-box;
+  transition:
+    transform var(--transition-exit),
+    opacity var(--transition-exit),
+    filter var(--transition-fast);
+}
+
+.arrow-entity:hover {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18)) brightness(1.06);
+}
+
+.arrow-entity:focus-visible {
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+.arrow-entity:focus-visible .arrow-focus-ring {
+  opacity: 1;
+}
+
+.arrow-entity.is-hint {
+  animation: arrow-hint-pulse 2.2s ease-in-out infinite;
+}
+
+.arrow-entity.is-blocked {
+  animation: arrow-blocked-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.arrow-entity.is-blocked .arrow-blocked-halo {
+  opacity: 0.9;
+}
+
+.arrow-entity.is-exiting {
+  pointer-events: none;
+}
+
+.arrow-entity.is-exiting .arrow-body-path {
+  stroke-dasharray: var(--snake-body-len) var(--snake-total-len);
+  animation: snake-body-glide var(--snake-duration, 420ms) cubic-bezier(0.32, 0, 0.18, 1) forwards;
+}
+
+.arrow-entity.is-exiting .arrow-head-glide {
+  animation: snake-head-glide var(--snake-duration, 420ms) cubic-bezier(0.32, 0, 0.18, 1) forwards;
+}
+
+@keyframes snake-body-glide {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: calc(-1 * var(--snake-travel));
+  }
+}
+
+@keyframes snake-head-glide {
+  from {
+    transform: translate(0px, 0px);
+  }
+  to {
+    transform: translate(var(--snake-tx), var(--snake-ty));
+  }
+}
+
+@keyframes arrow-blocked-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  88% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes arrow-hint-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .arrow-entity,
+  .arrow-entity.is-hint,
+  .arrow-entity.is-blocked,
+  .arrow-entity.is-exiting .arrow-body-path,
+  .arrow-entity.is-exiting .arrow-head-glide {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .arrow-entity.is-hint {
+    opacity: 0.6;
+  }
+}

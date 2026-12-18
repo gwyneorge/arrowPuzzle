@@ -1,0 +1,33 @@
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0f172a;
+  --bg-page-accent: #162033;
+  --surface: #1e293b;
+  --surface-muted: #162033;
+  --surface-elevated: #273549;
+  --border-subtle: #334155;
+  --border-strong: #475569;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.18);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.18);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+
+  --grid-dot: rgba(248, 250, 252, 0.18);
+  --board-bg: #111c30;
+  --board-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+  --card-shadow: 0 16px 38px rgba(2, 6, 23, 0.35);
+  --overlay-bg: rgba(15, 23, 42, 0.9);
+}
